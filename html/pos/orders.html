@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>order</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-xl font-bold mb-6">SD-STORE</h2>
+    <ul class="space-y-3">
+     <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="trafficeSale.html" class="text-blue-400 font-semibold">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>      <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>      <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="text-blue-400  ">Categories</a></li>
+      <li class="hover:text-blue-400 cursor-pointer"><a href="../../index.html">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6">
+    <h1 class="text-2xl font-bold mb-6">Dashboard</h1>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="bg-blue-500 text-white p-4 rounded-xl shadow">
+        <p>Total Products</p>
+        <h2 class="text-2xl font-bold" id="totalProducts">0</h2>
+      </div>
+
+      <div class="bg-green-500 text-white p-4 rounded-xl shadow">
+        <p>Total Stock</p>
+        <h2 class="text-2xl font-bold" id="totalStock">0</h2>
+      </div>
+
+      <div class="bg-yellow-500 text-white p-4 rounded-xl shadow">
+        <p>Orders Today</p>
+        <h2 class="text-2xl font-bold" id="orders">0</h2>
+      </div>
+
+      <div class="bg-purple-500 text-white p-4 rounded-xl shadow">
+        <p>Revenue</p>
+        <h2 class="text-2xl font-bold" id="revenue">$0</h2>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="bg-white p-4 rounded-xl shadow">
+      <h2 class="text-lg font-bold mb-4">Products</h2>
+
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b">
+            <th class="p-2">Name</th>
+            <th class="p-2">Price</th>
+            <th class="p-2">Stock</th>
+            <th class="p-2">Action</th>
+          </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: "Laptop", price: 800, stock: 5 },
+  { id: 2, name: "Mouse", price: 20, stock: 10 },
+  { id: 3, name: "Keyboard", price: 50, stock: 7 },
+  { id: 4, name: "Monitor", price: 300, stock: 3 }
+];
+
+let revenue = 0;
+let orders = 0;
+
+function renderDashboard() {
+  document.getElementById("totalProducts").innerText = products.length;
+  document.getElementById("totalStock").innerText = products.reduce((a,b)=>a+b.stock,0);
+  document.getElementById("orders").innerText = orders;
+  document.getElementById("revenue").innerText = "$" + revenue;
+}
+
+function renderProducts() {
+  const table = document.getElementById("productTable");
+  table.innerHTML = "";
+
+  products.forEach(p => {
+    table.innerHTML += `
+      <tr class="border-b">
+        <td class="p-2">${p.name}</td>
+        <td class="p-2">$${p.price}</td>
+        <td class="p-2">${p.stock}</td>
+        <td class="p-2">
+          <button onclick="sell(${p.id})" class="bg-blue-500 text-white px-2 py-1 rounded">Sell</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function sell(id) {
+  const product = products.find(p => p.id === id);
+
+  if(product.stock > 0) {
+    product.stock--;
+    revenue += product.price;
+    orders++;
+  } else {
+    alert("Out of stock!");
+  }
+
+  renderProducts();
+  renderDashboard();
+}
+
+renderProducts();
+renderDashboard();
+</script>
+
+</body>
+</html>

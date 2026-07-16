@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+
+    <ul class="space-y-4 text-lg">
+      <li><a href="dashboard.html" class="text-blue-400 font-semibold">Dashboard</a></li>
+      <li><a href="trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>
+      <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="hover:text-blue-400">Categories</a></li>
+      <li class="hover:text-red-400 cursor-pointer"><a href="../../index.html">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold">Dashboard</h1>
+      <div class="bg-white px-4 py-2 rounded shadow">Admin</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-4 gap-6 mb-6">
+
+      <div class="bg-blue-500 text-white p-5 rounded-xl shadow">
+        <p>Total Products</p>
+        <h2 class="text-3xl font-bold mt-2">120</h2>
+      </div>
+
+      <div class="bg-green-500 text-white p-5 rounded-xl shadow">
+        <p>Total Sales</p>
+        <h2 class="text-3xl font-bold mt-2">$0</h2>
+      </div>
+
+      <div class="bg-yellow-500 text-white p-5 rounded-xl shadow">
+        <p>Orders Today</p>
+        <h2 id="ordersToday" class="text-3xl font-bold mt-2">0</h2>
+      </div>
+
+      <div class="bg-purple-500 text-white p-5 rounded-xl shadow">
+        <p>Users</p>
+        <h2 class="text-3xl font-bold mt-2">1</h2>
+      </div>
+
+    </div>
+
+    <!-- Traffic Sale Section -->
+    <div class="bg-white p-5 rounded-xl shadow mb-6">
+      <h2 class="text-xl font-bold mb-4">Traffic Sale</h2>
+      <canvas id="trafficChart" height="80"></canvas>
+    </div>
+
+    <!-- Product Table -->
+    <div class="bg-white p-5 rounded-xl shadow mb-6">
+      <h2 class="text-xl font-bold mb-4">Product</h2>
+
+      <table class="w-full text-left">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3">Name</th>
+            <th class="p-3">Category</th>
+            <th class="p-3">Price</th>
+            <th class="p-3">Stock</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="border-b">
+            <td class="p-3">Laptop</td>
+            <td class="p-3">Electronics</td>
+            <td class="p-3">$800</td>
+            <td class="p-3">5</td>
+          </tr>
+
+          <tr class="border-b">
+            <td class="p-3">Mouse</td>
+            <td class="p-3">Accessories</td>
+            <td class="p-3">$20</td>
+            <td class="p-3">10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Report Section -->
+    <div class="grid grid-cols-2 gap-6 mb-6">
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Income</h2>
+        <p class="text-green-500 text-2xl font-bold">$0,00</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Expense</h2>
+        <p class="text-red-500 text-2xl font-bold">$0,00</p>
+      </div>
+
+    </div>
+
+    <!-- User List -->
+    <div class="bg-white p-5 rounded-xl shadow">
+      <h2 class="text-xl font-bold mb-4">List User</h2>
+
+      <table class="w-full text-left">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3">Name</th>
+            <th class="p-3">Email</th>
+            <th class="p-3">Role</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="border-b">
+            <td class="p-3">Admin</td>
+            <td class="p-3">admin@mail.com</td>
+            <td class="p-3">Administrator</td>
+          </tr>
+
+          <tr class="border-b">
+            <td class="p-3">User 1</td>
+            <td class="p-3">user@mail.com</td>
+            <td class="p-3">Staff</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+  // Traffic Sale Chart
+  const ctx = document.getElementById('trafficChart').getContext('2d');
+  const trafficChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      datasets: [{
+        label: 'Sales',
+        data: [1200, 1900, 1500, 2200, 1800, 2500, 2100],
+        borderColor: '#1f2937',
+        backgroundColor: 'rgba(31, 41, 55, 0.1)',
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#1f2937',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2,
+        pointRadius: 5,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          display: true,
+          labels: {
+            color: '#1f2937',
+            font: { size: 12 }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#6b7280' },
+          grid: { color: '#e5e7eb' }
+        },
+        x: {
+          ticks: { color: '#6b7280' },
+          grid: { color: '#e5e7eb' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

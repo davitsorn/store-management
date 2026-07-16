@@ -1,0 +1,117 @@
+    .video-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        /* Push video behind content */
+    }
+
+    .head-icon {
+        display: flex;
+        width: 10%;
+
+       
+        justify-content: center;
+         
+
+    }
+
+    .head-icon img {
+        width: 30%;
+        justify-self: center;
+
+    }
+    .head-icon h3{
+        color: white;
+        display: flex;
+        padding-left: 10%;
+        justify-self: center;
+    }
+
+
+    .login-form  {
+        /* 
+        background-color: gray;
+        display: flex;
+        justify-self: center;
+        opacity: 70%;
+        width: 450px;
+        height: 500px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px); */
+        margin-top: 5%;
+ 
+
+        display: flex;
+        justify-self: center;
+
+        background: rgba(146, 107, 255, 0.493);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        width: 450px;
+        height: 500px;
+        border-radius: 25px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* horizontal center */
+        justify-content: center;
+        /* vertical center */
+        text-align: center;
+    }
+.wellcome   {
+  
+    color: rgb(255, 255, 255);
+    margin-bottom: 10%;
+    text-align: left;
+    display:flexbox;
+}
+.input-box {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    gap: 15px;
+    
+}
+.input-box {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-box input {
+    padding: 10px;
+    text-align: left;
+    border-radius: 10px;
+}
+.asset {
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.asset p{
+ 
+    margin-right:40%;
+}
+.button {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button button {
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;    
+}

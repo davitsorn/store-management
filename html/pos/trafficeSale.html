@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Sale</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+    <ul class="space-y-4 text-lg">
+      <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="#" class="text-blue-400 font-semibold">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>
+      <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="hover:text-blue-400">Categories</a></li>
+      <li class="hover:text-red-400 cursor-pointer"><a href="../../index.html" onclick="return confirm('Do you want to log out?')">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6">Traffic Sale</h1>
+
+    <!-- Traffic Charts -->
+    <div class="grid grid-cols-2 gap-6">
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Daily Traffic</h2>
+        <div class="grid grid-cols-2 gap-4 text-gray-700">
+          <div class="p-4 bg-blue-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Monday</p>
+            <p class="text-2xl font-bold mt-2">320</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-green-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Tuesday</p>
+            <p class="text-2xl font-bold mt-2">410</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-yellow-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Wednesday</p>
+            <p class="text-2xl font-bold mt-2">380</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-purple-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Thursday</p>
+            <p class="text-2xl font-bold mt-2">450</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-red-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Friday</p>
+            <p class="text-2xl font-bold mt-2">500</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-indigo-50 rounded-lg">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Saturday</p>
+            <p class="text-2xl font-bold mt-2">470</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+          <div class="p-4 bg-teal-50 rounded-lg col-span-2">
+            <p class="text-sm uppercase tracking-wide text-gray-600">Sunday</p>
+            <p class="text-2xl font-bold mt-2">420</p>
+            <p class="text-xs text-gray-500">visitors</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Monthly Sales</h2>
+        <div class="h-48 bg-gray-200 rounded p-4">
+          <div class="space-y-3 text-gray-700">
+            <div class="flex justify-between">
+              <span>Jan</span>
+              <strong>1,200 Visitors</strong>
+            </div>
+            <div class="flex justify-between">
+              <span>Feb</span>
+              <strong>1,500 Visitors</strong>
+            </div>
+            <div class="flex justify-between">
+              <span>Mar</span>
+              <strong>1,800 Visitors</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Fake Traffic Jan-Mar -->
+    <div class="mt-6 bg-white p-5 rounded-xl shadow">
+      <h2 class="text-xl font-bold mb-4">Traffic: Jan - Mar</h2>
+      <div class="grid grid-cols-3 gap-4 text-center text-gray-800">
+        <div class="p-4 bg-blue-50 rounded-lg">
+          <p class="text-sm uppercase tracking-wide text-gray-600">January</p>
+          <p class="text-2xl font-bold mt-2">1,200</p>
+          <p class="text-xs text-gray-500">visitors</p>
+        </div>
+        <div class="p-4 bg-green-50 rounded-lg">
+          <p class="text-sm uppercase tracking-wide text-gray-600">February</p>
+          <p class="text-2xl font-bold mt-2">1,500</p>
+          <p class="text-xs text-gray-500">visitors</p>
+        </div>
+        <div class="p-4 bg-purple-50 rounded-lg">
+          <p class="text-sm uppercase tracking-wide text-gray-600">March</p>
+          <p class="text-2xl font-bold mt-2">1,800</p>
+          <p class="text-xs text-gray-500">visitors</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="grid grid-cols-4 gap-6 mt-6">
+      <div class="bg-blue-500 text-white p-5 rounded-xl shadow">
+        <p>Total Visitors</p>
+        <h2 class="text-3xl font-bold mt-2">2,340</h2>
+      </div>
+      <div class="bg-green-500 text-white p-5 rounded-xl shadow">
+        <p>Sales Today</p>
+        <h2 class="text-3xl font-bold mt-2">$1,200</h2>
+      </div>
+      <div class="bg-yellow-500 text-white p-5 rounded-xl shadow">
+        <p>Orders Completed</p>
+        <h2 class="text-3xl font-bold mt-2">45</h2>
+      </div>
+      <div class="bg-purple-500 text-white p-5 rounded-xl shadow">
+        <p>Returning Customers</p>
+        <h2 class="text-3xl font-bold mt-2">150</h2>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

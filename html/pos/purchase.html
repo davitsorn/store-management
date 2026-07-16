@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+    <ul class="space-y-4 text-lg">
+      <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="purchase.html" class="text-blue-400 font-semibold">Purchase</a></li>
+      <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="hover:text-blue-400">Categories</a></li>
+      <li class="hover:text-red-400 cursor-pointer"><a href="../../index.html">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6">Purchase</h1>
+
+    <!-- Purchase Stats -->
+    <div class="grid grid-cols-4 gap-6 mb-6">
+      <div class="bg-blue-500 text-white p-5 rounded-xl shadow">
+        <p>Total Purchases</p>
+        <h2 class="text-3xl font-bold mt-2" id="totalPurchases">0</h2>
+      </div>
+      <div class="bg-green-500 text-white p-5 rounded-xl shadow">
+        <p>Total Spent</p>
+        <h2 class="text-3xl font-bold mt-2" id="totalSpent">$0</h2>
+      </div>
+      <div class="bg-yellow-500 text-white p-5 rounded-xl shadow">
+        <p>Pending Orders</p>
+        <h2 class="text-3xl font-bold mt-2" id="pendingOrders">0</h2>
+      </div>
+      <div class="bg-purple-500 text-white p-5 rounded-xl shadow">
+        <p>Completed Orders</p>
+        <h2 class="text-3xl font-bold mt-2" id="completedOrders">0</h2>
+      </div>
+    </div>
+
+    <!-- Purchase Section -->
+    <div class="bg-white p-5 rounded-xl shadow mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">New Purchase Order</h2>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" id="newPurchaseBtn">+ New Purchase</button>
+      </div>
+
+      <!-- Purchase Form (Hidden by default) -->
+      <div id="purchaseFormContainer" style="display:none;" class="bg-gray-50 p-4 rounded mb-4 border">
+        <h3 class="text-lg font-semibold mb-4">Create Purchase Order</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold mb-2">Supplier</label>
+            <div class="flex gap-2">
+              <select id="supplierSelect" class="flex-1 border rounded px-3 py-2">
+                <option value="">Select supplier</option>
+              </select>
+              <button type="button" id="addSupplierBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Add</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Purchase Date</label>
+            <input type="date" id="purchaseDate" class="w-full border rounded px-3 py-2">
+          </div>
+          <div id="supplierFormContainer" class="col-span-2 bg-white border rounded p-4 space-y-4" style="display:none;">
+            <h4 class="text-md font-semibold">Add Supplier</h4>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold mb-2">Store Name</label>
+                <input type="text" id="supplierStore" class="w-full border rounded px-3 py-2">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-2">Email</label>
+                <input type="email" id="supplierEmail" class="w-full border rounded px-3 py-2">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-2">Phone</label>
+                <input type="text" id="supplierPhone" class="w-full border rounded px-3 py-2">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold mb-2">Location</label>
+                <input type="text" id="supplierLocation" class="w-full border rounded px-3 py-2">
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="saveSupplierBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Save Supplier</button>
+              <button type="button" id="cancelSupplierBtn" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancel</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Product</label>
+            <input type="text" id="purchaseProduct" placeholder="Product name" class="w-full border rounded px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Quantity</label>
+            <input type="number" id="purchaseQty" placeholder="0" min="1" class="w-full border rounded px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Unit Cost</label>
+            <input type="number" id="purchaseCost" placeholder="0.00" min="0" step="0.01" class="w-full border rounded px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Total Amount</label>
+            <input type="number" id="purchaseTotal" placeholder="0.00" readonly class="w-full border rounded px-3 py-2 bg-gray-100">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-sm font-semibold mb-2">Status</label>
+            <select id="purchaseStatus" class="w-full border rounded px-3 py-2">
+              <option value="Pending">Pending</option>
+              <option value="Received">Received</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-sm font-semibold mb-2">Notes</label>
+            <textarea id="purchaseNotes" placeholder="Additional notes" rows="3" class="w-full border rounded px-3 py-2"></textarea>
+          </div>
+          <div class="col-span-2 flex gap-2">
+            <button class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600" id="savePurchaseBtn">Save Purchase</button>
+            <button class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600" id="cancelPurchaseBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase Table -->
+    <div class="bg-white p-5 rounded-xl shadow">
+      <h2 class="text-xl font-bold mb-4">Purchase Orders</h2>
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3">Date</th>
+            <th class="p-3">Supplier</th>
+            <th class="p-3">Product</th>
+            <th class="p-3">Quantity</th>
+            <th class="p-3">Unit Cost</th>
+            <th class="p-3">Total</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="purchaseTableBody">
+          <tr class="border-b hover:bg-gray-50">
+            <td colspan="8" class="p-3 text-center text-gray-500">No purchase orders yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let purchases = [];
+  const suppliers = [];
+
+  function loadPurchases() {
+    try {
+      const storedPurchases = JSON.parse(localStorage.getItem('purchases')) || [];
+      purchases = Array.isArray(storedPurchases) ? storedPurchases : [];
+    } catch (error) {
+      purchases = [];
+    }
+  }
+
+  function savePurchases() {
+    localStorage.setItem('purchases', JSON.stringify(purchases));
+  }
+
+  function renderSupplierOptions() {
+    const supplierSelect = document.getElementById('supplierSelect');
+    if (!supplierSelect) return;
+    supplierSelect.innerHTML = '<option value="">Select supplier</option>' + suppliers.map((supplier, index) =>
+      `<option value="${index}">${supplier.storeName}</option>`
+    ).join('');
+  }
+
+  function showSupplierForm() {
+    document.getElementById('supplierFormContainer').style.display = 'block';
+  }
+
+  function hideSupplierForm() {
+    document.getElementById('supplierFormContainer').style.display = 'none';
+    resetSupplierForm();
+  }
+
+  function resetSupplierForm() {
+    document.getElementById('supplierStore').value = '';
+    document.getElementById('supplierEmail').value = '';
+    document.getElementById('supplierPhone').value = '';
+    document.getElementById('supplierLocation').value = '';
+  }
+
+  function saveSupplier() {
+    const storeName = document.getElementById('supplierStore').value.trim();
+    const email = document.getElementById('supplierEmail').value.trim();
+    const phone = document.getElementById('supplierPhone').value.trim();
+    const location = document.getElementById('supplierLocation').value.trim();
+
+    if (!storeName || !email || !phone || !location) {
+      alert('Please enter store name, email, phone, and location for the supplier.');
+      return;
+    }
+
+    suppliers.push({ storeName, email, phone, location });
+    renderSupplierOptions();
+    document.getElementById('supplierSelect').value = suppliers.length - 1;
+    hideSupplierForm();
+  }
+
+  document.getElementById('newPurchaseBtn').addEventListener('click', () => {
+    document.getElementById('purchaseFormContainer').style.display = 'block';
+  });
+  document.getElementById('addSupplierBtn').addEventListener('click', showSupplierForm);
+  document.getElementById('saveSupplierBtn').addEventListener('click', saveSupplier);
+  document.getElementById('cancelSupplierBtn').addEventListener('click', hideSupplierForm);
+
+
+  document.getElementById('cancelPurchaseBtn').addEventListener('click', () => {
+    document.getElementById('purchaseFormContainer').style.display = 'none';
+    resetForm();
+  });
+
+  document.getElementById('savePurchaseBtn').addEventListener('click', () => {
+    const supplierIndex = document.getElementById('supplierSelect').value;
+    const date = document.getElementById('purchaseDate').value;
+    const product = document.getElementById('purchaseProduct').value;
+    const qty = document.getElementById('purchaseQty').value;
+    const cost = document.getElementById('purchaseCost').value;
+    const status = document.getElementById('purchaseStatus').value;
+    const notes = document.getElementById('purchaseNotes').value;
+
+    if (supplierIndex === '' || !product || !qty || !cost) {
+      alert('Please select a supplier and fill in all required purchase fields.');
+      return;
+    }
+
+    const supplier = suppliers[Number(supplierIndex)];
+    const purchase = {
+      supplier: supplier ? supplier.storeName : 'Unknown',
+      supplierDetails: supplier || null,
+      date,
+      product,
+      quantity: parseInt(qty),
+      unitCost: parseFloat(cost),
+      total: parseInt(qty) * parseFloat(cost),
+      status,
+      notes
+    };
+    
+    purchases.push(purchase);
+    savePurchases();
+    renderTable();
+    document.getElementById('purchaseFormContainer').style.display = 'none';
+    resetForm();
+    updateStats();
+  });
+
+  function resetForm() {
+    document.getElementById('supplierSelect').value = '';
+    document.getElementById('purchaseDate').value = '';
+    document.getElementById('purchaseProduct').value = '';
+    document.getElementById('purchaseQty').value = '';
+    document.getElementById('purchaseCost').value = '';
+    document.getElementById('purchaseStatus').value = 'Pending';
+    document.getElementById('purchaseNotes').value = '';
+    hideSupplierForm();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('purchaseTableBody');
+    if (purchases.length === 0) {
+      tbody.innerHTML = '<tr class="border-b hover:bg-gray-50"><td colspan="8" class="p-3 text-center text-gray-500">No purchase orders yet</td></tr>';
+    } else {
+      tbody.innerHTML = purchases.map((p, i) => `
+        <tr class="border-b hover:bg-gray-50">
+          <td class="p-3">${p.date}</td>
+          <td class="p-3">${p.supplier}</td>
+          <td class="p-3">${p.product}</td>
+          <td class="p-3">${p.quantity}</td>
+          <td class="p-3">$${p.unitCost.toFixed(2)}</td>
+          <td class="p-3 font-semibold">$${p.total.toFixed(2)}</td>
+          <td class="p-3"><span class="px-2 py-1 rounded ${p.status === 'Received' ? 'bg-green-100 text-green-800' : p.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">${p.status}</span></td>
+          <td class="p-3"><button class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600" onclick="deletePurchase(${i})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function deletePurchase(index) {
+    if (confirm('Are you sure?')) {
+      purchases.splice(index, 1);
+      savePurchases();
+      renderTable();
+      updateStats();
+    }
+  }
+
+  function updateStats() {
+    document.getElementById('totalPurchases').textContent = purchases.length;
+    document.getElementById('totalSpent').textContent = '$' + purchases.reduce((sum, p) => sum + p.total, 0).toFixed(2);
+    document.getElementById('pendingOrders').textContent = purchases.filter(p => p.status === 'Pending').length;
+    document.getElementById('completedOrders').textContent = purchases.filter(p => p.status === 'Received').length;
+  }
+
+  document.getElementById('purchaseQty').addEventListener('input', calculateTotal);
+  document.getElementById('purchaseCost').addEventListener('input', calculateTotal);
+
+  function calculateTotal() {
+    const qty = parseFloat(document.getElementById('purchaseQty').value) || 0;
+    const cost = parseFloat(document.getElementById('purchaseCost').value) || 0;
+    document.getElementById('purchaseTotal').value = (qty * cost).toFixed(2);
+  }
+
+  loadPurchases();
+  renderSupplierOptions();
+  renderTable();
+  updateStats();
+</script>
+
+</body>
+</html>

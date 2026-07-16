@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report</title>
+<script src="https://cdn.tailwindcss.com"></script>  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .flex { display: block !important; }
+  .h-screen { height: auto !important; }
+  .overflow-auto { overflow: visible !important; }
+  .w-64 { width: 100% !important; max-width: 200px; }
+  .flex-1 { width: calc(100% - 200px) !important; }
+
+  /* Hide all main content sections except Transaction Details */
+  .flex-1 > div:not(.transaction-details) {
+    display: none !important;
+  }
+
+  /* Ensure the transaction details section is visible */
+  .transaction-details {
+    display: block !important;
+    page-break-inside: avoid;
+  }
+
+  /* Style the table for printing */
+  .transaction-details table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .transaction-details th,
+  .transaction-details td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+
+  .transaction-details th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  
+}
+</style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5 no-print">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+    <ul class="space-y-4 text-lg">
+      <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>
+      <li><a href="report.html" class="text-blue-400 font-semibold">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="hover:text-blue-400">Categories</a></li>
+      <li class="hover:text-red-400 cursor-pointer"><a href="../../index.html">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6">Reports</h1>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-4 gap-6 mb-6">
+      <div class="bg-green-500 text-white p-5 rounded-xl shadow">
+        <p>Total Income</p>
+        <h2 class="text-3xl font-bold mt-2" id="totalIncome">$25,400</h2>
+        <p class="text-sm opacity-90 mt-1">From completed sales</p>
+      </div>
+      <div class="bg-red-500 text-white p-5 rounded-xl shadow">
+        <p>Total Expense</p>
+        <h2 class="text-3xl font-bold mt-2" id="totalExpense">$8,200</h2>
+        <p class="text-sm opacity-90 mt-1">Cost of goods + overhead</p>
+      </div>
+      <div class="bg-blue-500 text-white p-5 rounded-xl shadow">
+        <p>Net Profit</p>
+        <h2 class="text-3xl font-bold mt-2" id="netProfit">$17,200</h2>
+        <p class="text-sm opacity-90 mt-1">Income - Expense</p>
+      </div>
+
+
+
+      <div class="bg-yellow-500 text-white p-5 rounded-xl shadow">
+        <p>Profit Margin</p>
+        <h2 class="text-3xl font-bold mt-2" id="profitMargin">67.7%</h2>
+        <p class="text-sm opacity-90 mt-1">(Profit/Income) × 100</p>
+      </div>
+
+    </div>
+
+    <!-- Filter Options -->
+    <div class="flex space-x-4 mb-4 no-print">
+      <select id="reportMonthFilter" class="border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <option value="all">All Months</option>
+        <option value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+        <option value="April">April</option>
+        <option value="May">May</option>
+        <option value="June">June</option>
+        <option value="July">July</option>
+        <option value="August">August</option>
+        <option value="September">September</option>
+        <option value="October">October</option>
+        <option value="November">November</option>
+        <option value="December">December</option>
+      </select>
+      <select id="reportTypeFilter" class="border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <option value="all">All Types</option>
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+      <button id="reportFilterBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Filter</button>
+      <button id="printReportBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Print Report</button>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="bg-white p-5 rounded-xl shadow mb-6 transaction-details">
+      <h2 class="text-xl font-bold mb-4">Transaction Details</h2>
+      <table class="w-full text-left">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-3">Date</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Products</th>
+            <th class="p-3">Revenue</th>
+            <th class="p-3">Cost</th>
+            <th class="p-3">Profit/Loss</th>
+            <th class="p-3">Description</th>
+            <th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-end space-x-2 no-print">
+        <button class="px-3 py-1 rounded border hover:bg-gray-200">Back</button>
+      <button class="px-3 py-1 rounded border hover:bg-gray-200">1</button>
+      <button class="px-3 py-1 rounded border hover:bg-gray-200">2</button>
+      <button class="px-3 py-1 rounded border hover:bg-gray-200">Next</button>
+    </div>
+
+    <!-- Chart Placeholder -->
+    <div class="bg-white p-6 rounded-xl shadow mt-6">
+      <h2 class="text-xl font-bold mb-4">Sales Performance Charts</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-semibold mb-2">Revenue vs Cost Analysis</h3>
+          <canvas id="revenueCostChart" height="200"></canvas>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Profit Trend</h3>
+          <canvas id="profitTrendChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sales Analysis Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+
+      <!-- Sales Performance Analysis -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Sales Performance Analysis</h2>
+
+        <div class="space-y-4">
+          <div class="flex justify-between items-center p-3 bg-green-50 rounded">
+            <span class="font-medium">Total Sales Revenue</span>
+            <span id="totalSalesRevenue" class="text-green-600 font-bold">$0</span>
+          </div>
+
+          <div class="flex justify-between items-center p-3 bg-blue-50 rounded">
+            <span class="font-medium">Average Sale Value</span>
+            <span id="avgSaleValue" class="text-blue-600 font-bold">$0</span>
+          </div>
+
+          <div class="flex justify-between items-center p-3 bg-purple-50 rounded">
+            <span class="font-medium">Sales Growth Rate</span>
+            <span id="salesGrowthRate" class="text-purple-600 font-bold">0%</span>
+          </div>
+
+          <div class="flex justify-between items-center p-3 bg-yellow-50 rounded">
+            <span class="font-medium">Profit per Sale</span>
+            <span id="profitPerSale" class="text-yellow-600 font-bold">$0</span>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <h3 class="font-semibold mb-2">Key Insights:</h3>
+          <ul id="keyInsights" class="text-sm space-y-1">
+            <li class="text-gray-500">No completed sales yet to analyze.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Product Performance -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold mb-4">Product Performance</h2>
+
+        <div id="productPerformanceList" class="space-y-3">
+          <div class="text-sm text-gray-500">No product performance data available yet.</div>
+        </div>
+
+        <div class="mt-4 p-3 bg-gray-50 rounded">
+          <h3 class="font-semibold mb-2">Recommendations:</h3>
+          <ul id="productRecommendations" class="text-sm space-y-1">
+            <li>• Complete sales to build a performance report.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+
+
+
+    <!-- Trend Analysis -->
+    <div class="bg-white p-6 rounded-xl shadow mt-6">
+      <h2 class="text-xl font-bold mb-4">Sales Trend Analysis</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center p-4 border rounded">
+          <h3 class="font-semibold text-lg mb-2">Daily Average</h3>
+          <p id="dailyAverage" class="text-2xl font-bold text-blue-600">$0</p>
+          <p class="text-sm text-gray-500">Revenue per day</p>
+        </div>
+
+        <div class="text-center p-4 border rounded">
+          <h3 class="font-semibold text-lg mb-2">Best Day</h3>
+          <p id="bestDayValue" class="text-2xl font-bold text-green-600">$0</p>
+          <p id="bestDayLabel" class="text-sm text-gray-500">No sales data yet</p>
+        </div>
+
+
+
+        <div class="text-center p-4 border rounded">
+          <h3 class="font-semibold text-lg mb-2">Profit Efficiency</h3>
+          <p id="profitEfficiency" class="text-2xl font-bold text-purple-600">0%</p>
+          <p class="text-sm text-gray-500">Profit vs Revenue ratio</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <h3 class="font-semibold mb-3">Monthly Projections:</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-3 bg-green-50 rounded">
+            <p class="font-medium">Expected Monthly Revenue</p>
+            <p id="projectedRevenue" class="text-xl font-bold text-green-600">$0</p>
+            <p class="text-sm">Based on current daily average</p>
+          </div>
+          <div class="p-3 bg-blue-50 rounded">
+            <p class="font-medium">Expected Monthly Profit</p>
+            <p id="projectedProfit" class="text-xl font-bold text-blue-600">$0</p>
+            <p class="text-sm">Based on actual net profit margin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../java-script/report.js">
+</script>
+</body>
+</html> 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+    <ul class="space-y-4 text-lg">
+      <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+      <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>
+      <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="categories.html" class="text-blue-400 font-semibold">Categories</a></li>
+      <li><a href="../../index.html" class="hover:text-red-400">LogOut</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6">Categories</h1>
+
+    <!-- Category Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <a href="product.html?category=Laptop" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-2">💻</div>
+          <h2 class="text-xl font-bold">Laptop</h2>
+          <p class="text-gray-500 mt-1">All Laptops</p>
+        </div>
+      </a>
+      <a href="product.html?category=Mouse" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-2">🖱️</div>
+          <h2 class="text-xl font-bold">Mouse</h2>
+          <p class="text-gray-500 mt-1">All Mouse</p>
+        </div>
+      </a>
+      <a href="product.html?category=Keyboard" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-2">⌨️</div>
+          <h2 class="text-xl font-bold">Keyboard</h2>
+          <p class="text-gray-500 mt-1">All Keyboards</p>
+        </div>
+      </a>
+      <a href="product.html?category=Monitor" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-2">🖥️</div>
+          <h2 class="text-xl font-bold">Monitor</h2>
+          <p class="text-gray-500 mt-1">All Monitors</p>
+        </div>
+      </a>
+     <a href="product.html?category=Desktop" class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+  <div class="text-center">
+    <div class="text-6xl mb-2">🖥️</div>
+    <h2 class="text-xl font-bold">Desktop</h2>
+    <p class="text-gray-500 mt-1">All PC Parts</p>
+  </div>
+</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

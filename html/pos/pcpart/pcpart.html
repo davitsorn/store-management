@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Parts Categories</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-5">
+    <h2 class="text-2xl font-bold mb-8">SD-STORE</h2>
+    <ul class="space-y-4 text-lg">
+      <li><a href="../dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+      <li><a href="../trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+      <li><a href="../product.html" class="hover:text-blue-400">Product</a></li>
+      <li><a href="../sale.html" class="hover:text-blue-400">Sale</a></li>
+      <li><a href="../purchase.html" class="hover:text-blue-400">Purchase</a></li>
+      <li><a href="../report.html" class="hover:text-blue-400">Report</a></li>
+      <li><a href="../users.html" class="hover:text-blue-400">List User</a></li>
+      <li><a href="../categories.html" class="text-blue-400 font-semibold">Categories</a></li>
+      <li><a href="../../index.html" class="hover:text-red-400">Log Out</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6">Categories > PC Parts</h1>
+
+    <!-- PC Part Cards with Subcategories -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- CPU -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🖥️</div>
+          <h2 class="text-xl font-bold mt-2">CPU</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=CPU&brand=Intel" class="hover:text-blue-400">Intel</a></li>
+          <li><a href="product.html?category=CPU&brand=AMD" class="hover:text-blue-400">AMD</a></li>
+        </ul>
+      </div>
+
+      <!-- GPU -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🎮</div>
+          <h2 class="text-xl font-bold mt-2">GPU</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=GPU&brand=NVIDIA" class="hover:text-blue-400">NVIDIA</a></li>
+          <li><a href="product.html?category=GPU&brand=AMD" class="hover:text-blue-400">AMD</a></li>
+        </ul>
+      </div>
+
+      <!-- Motherboard -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🧩</div>
+          <h2 class="text-xl font-bold mt-2">Motherboard</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=Motherboard&type=ATX" class="hover:text-blue-400">ATX</a></li>
+          <li><a href="product.html?category=Motherboard&type=mATX" class="hover:text-blue-400">Micro-ATX</a></li>
+          <li><a href="product.html?category=Motherboard&type=ITX" class="hover:text-blue-400">Mini-ITX</a></li>
+        </ul>
+      </div>
+
+      <!-- RAM -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">💾</div>
+          <h2 class="text-xl font-bold mt-2">RAM</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=RAM&type=DDR4" class="hover:text-blue-400">DDR4</a></li>
+          <li><a href="product.html?category=RAM&type=DDR5" class="hover:text-blue-400">DDR5</a></li>
+        </ul>
+      </div>
+
+      <!-- Storage -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🗄️</div>
+          <h2 class="text-xl font-bold mt-2">Storage</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=Storage&type=SSD" class="hover:text-blue-400">SSD</a></li>
+          <li><a href="product.html?category=Storage&type=HDD" class="hover:text-blue-400">HDD</a></li>
+        </ul>
+      </div>
+
+      <!-- PSU -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🔌</div>
+          <h2 class="text-xl font-bold mt-2">PSU</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=PSU&type=Modular" class="hover:text-blue-400">Modular</a></li>
+          <li><a href="product.html?category=PSU&type=Non-Modular" class="hover:text-blue-400">Non-Modular</a></li>
+        </ul>
+      </div>
+
+      <!-- Case -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">🖲️</div>
+          <h2 class="text-xl font-bold mt-2">Case</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=Case&type=ATX" class="hover:text-blue-400">ATX</a></li>
+          <li><a href="product.html?category=Case&type=mATX" class="hover:text-blue-400">Micro-ATX</a></li>
+        </ul>
+      </div>
+
+      <!-- Cooling -->
+      <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:scale-105 transition transform cursor-pointer">
+        <div class="text-center mb-4">
+          <div class="text-6xl">❄️</div>
+          <h2 class="text-xl font-bold mt-2">Cooling</h2>
+        </div>
+        <ul class="space-y-2 text-gray-600">
+          <li><a href="product.html?category=Cooling&type=Air" class="hover:text-blue-400">Air Cooling</a></li>
+          <li><a href="product.html?category=Cooling&type=Liquid" class="hover:text-blue-400">Liquid Cooling</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

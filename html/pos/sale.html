@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../css/sale-dashboard.css">
+</head>
+<body class="bg-gray-100 font-sans">
+<div class="flex h-screen">
+    
+    <!-- Sidebar -->
+    <div class="w-64 bg-gray-900 text-white p-5">
+        <h2 class="text-2xl font-bold mb-8">Inventory MS💻</h2>
+        <ul class="space-y-4 text-lg">
+            <li><a href="dashboard.html" class="hover:text-blue-400">Dashboard</a></li>
+            <li><a href="trafficeSale.html" class="hover:text-blue-400">Traffic Sale</a></li>
+            <li><a href="product.html" class="hover:text-blue-400">Product</a></li>
+            <li><a href="sale.html" class="text-blue-400 font-semibold">Sale</a></li>
+            <li><a href="purchase.html" class="hover:text-blue-400">Purchase</a></li>
+            <li><a href="report.html" class="hover:text-blue-400">Report</a></li>
+            <li><a href="users.html" class="hover:text-blue-400">List User</a></li>
+            <li><a href="categories.html" class="hover:text-blue-400">Categories</a></li>
+            <li><a href="../../index.html" class="hover:text-red-400">LogOut</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 overflow-auto">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Sales Dashboard</h1>
+            <div class="header-info">
+                <span class="date-display" id="dateDisplay"></span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="invoice">
+                <span class="tab-icon">📄</span> Invoice Sales
+            </button>
+            <button class="tab-btn" data-tab="quotation">
+                <span class="tab-icon">📋</span> Quotation
+            </button>
+            <button class="tab-btn" data-tab="saleStatus">
+                <span class="tab-icon">📊</span> Sale Status
+            </button>
+        </div>
+
+        <!-- Invoice Section -->
+        <div id="invoice" class="tab-content active">
+            <div class="section-header">
+                <h2>Invoice Sales</h2>
+                <button class="btn-new" id="newInvoiceBtn">+ New Invoice</button>
+            </div>
+
+            <!-- Invoice Form -->
+            <div class="form-container" id="invoiceForm" style="display: none;">
+                <h3>Create New Invoice</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Invoice Number</label>
+                        <input type="text" id="invoiceNumber" placeholder="Auto-generated" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="invoiceDueDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="invoiceCustomer" placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="invoiceEmail" placeholder="customer@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Products</label>
+                        <div id="invoiceProductsList" style="border: 1px solid #ddd; border-radius: 6px; padding: 12px; background: #f9f9f9;">
+                            <div class="product-item" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 8px;">
+                                <input type="text" class="product-name" placeholder="Product name" />
+                                <input type="number" class="product-qty" placeholder="Qty" min="1" />
+                                <input type="number" class="product-price" placeholder="Unit Price" min="0" step="0.01" />
+                                <input type="number" class="product-amount" placeholder="Amount" readonly />
+                                <button type="button" class="btn-remove-product" style="padding: 6px 10px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer;">✕</button>
+                            </div>
+                        </div>
+                        <button type="button" id="invoiceAddProductBtn" class="btn-new" style="margin-top: 10px;">+ Add Product</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Total Amount</label>
+                        <input type="number" id="invoiceTotalAmount" placeholder="0.00" readonly style="font-weight: bold; background: #f0f0f0;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment Status</label>
+                        <select id="invoicePaymentStatus" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Due">Due</option>
+                            <option value="Return">Return</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sale Status</label>
+                        <select id="invoiceSaleStatus" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="Pending">Pending</option>
+                            <option value="Complete">Complete</option>
+                            <option value="Return">Return</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="invoiceNotes" placeholder="Additional notes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-submit" id="submitInvoiceBtn">Create Invoice</button>
+                    <button class="btn-cancel" id="cancelInvoiceBtn">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Invoice Table -->
+            <div class="table-container">
+                <table id="invoiceTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Total Amount</th>
+                            <th>Date</th>
+                            <th>Payment Status</th>
+                            <th>Sale Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceTableBody">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+                <div id="invoiceEmpty" class="empty-state">
+                    <p>No invoices yet. Create your first invoice!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quotation Section -->
+        <div id="quotation" class="tab-content">
+            <div class="section-header">
+                <h2>Quotation</h2>
+                <button class="btn-new" id="newQuotationBtn">+ New Quotation</button>
+            </div>
+
+            <!-- Quotation Form -->
+            <div class="form-container" id="quotationForm" style="display: none;">
+                <h3>Create New Quotation</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quotation Number</label>
+                        <input type="text" id="quotationNumber" placeholder="Auto-generated" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Quotation Date</label>
+                        <input type="date" id="quotationDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Valid Until</label>
+                        <input type="date" id="quotationValidUntil">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="quotationStatus" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Client Name</label>
+                        <input type="text" id="quotationClient" placeholder="Enter client name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="quotationEmail" placeholder="client@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product/Service</label>
+                        <input type="text" id="quotationProduct" placeholder="Enter product or service">
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="quotationQty" placeholder="0" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Price</label>
+                        <input type="number" id="quotationPrice" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="quotationAmount" placeholder="0.00" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="quotationDescription" placeholder="Detailed description" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-submit" id="submitQuotationBtn">Create Quotation</button>
+                    <button class="btn-cancel" id="cancelQuotationBtn">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Quotation Table -->
+            <div class="table-container">
+                <table id="quotationTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Quote #</th>
+                            <th>Client</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Valid Until</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotationTableBody">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+                <div id="quotationEmpty" class="empty-state">
+                    <p>No quotations yet. Create your first quotation!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sale Status Section -->
+        <div id="saleStatus" class="tab-content">
+            <div class="section-header">
+                <h2>Sale Status</h2>
+            </div>
+
+            <!-- Status Filter Buttons -->
+            <div class="status-filter-container" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                <button class="status-btn active" data-status="all" style="padding: 10px 20px; border: 2px solid #3b82f6; background: #3b82f6; color: white; border-radius: 6px; cursor: pointer; font-weight: 500;">All Sales</button>
+                <button class="status-btn" data-status="Pending" style="padding: 10px 20px; border: 2px solid #f59e0b; background: white; color: #f59e0b; border-radius: 6px; cursor: pointer; font-weight: 500;">⏳ Pending</button>
+                <button class="status-btn" data-status="Complete" style="padding: 10px 20px; border: 2px solid #10b981; background: white; color: #10b981; border-radius: 6px; cursor: pointer; font-weight: 500;">✓ Complete</button>
+                <button class="status-btn" data-status="Return" style="padding: 10px 20px; border: 2px solid #ef4444; background: white; color: #ef4444; border-radius: 6px; cursor: pointer; font-weight: 500;">↩️ Return</button>
+            </div>
+            <!-- Sale Status Table -->
+            <div class="table-container">
+                <table id="saleStatusTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Total Amount</th>
+                            <th>Date</th>
+                            <th>Payment Status</th>
+                            <th>Sale Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saleStatusTableBody">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+                <div id="saleStatusEmpty" class="empty-state">
+                    <p>No sales found for the selected status.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-screen overflow-auto">
+            <div class="sticky top-0 bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 flex justify-between items-center">
+                <h2 class="text-2xl font-bold" id="detailModalTitle">Invoice Details</h2>
+                <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="text-white hover:bg-white hover:text-red-500 px-3 py-2 rounded text-2xl">✕</button>
+            </div>
+            <div id="detailContent" class="p-6">
+                <!-- Details will be inserted here -->
+            </div>
+            <div class="sticky bottom-0 bg-gray-50 border-t p-4 flex justify-end gap-2">
+                <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600">Close</button>
+                <button onclick="dashboard.enterEditMode()" class="bg-yellow-500 text-white px-6 py-2 rounded hover:bg-yellow-600" id="editBtn">✏️ Edit</button>
+                <button onclick="dashboard.printFromDetail()" class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">🖨️ Print</button>
+                <button onclick="dashboard.saveEdit()" class="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600 hidden" id="saveBtn">💾 Save</button>
+                <button onclick="dashboard.cancelEdit()" class="bg-gray-400 text-white px-6 py-2 rounded hover:bg-gray-500 hidden" id="cancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <!-- Print Modal -->
+    <div id="printModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full mx-4 max-h-screen overflow-auto">
+            <div class="sticky top-0 bg-white border-b p-4 flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Print Preview</h2>
+                <div class="flex gap-2">
+                    <select id="paperSizeSelect" class="border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        <option value="a4">A4 (210×297mm)</option>
+                        <option value="a5">A5 (148×210mm)</option>
+                        <option value="letter">Letter (8.5×11in)</option>
+                        <option value="a6">A6 (105×148mm)</option>
+                    </select>
+                    <button onclick="window.print()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">🖨️ Print</button>
+                    <button onclick="document.getElementById('printModal').classList.add('hidden')" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">✕ Close</button>
+                </div>
+            </div>
+            <div id="printContent">
+                <!-- Print content will be inserted here -->
+            </div>
+        </div>
+    </div>
+    <script src="../../java-script/sales-dashboard.js"></script>
+</body>
+</html>
